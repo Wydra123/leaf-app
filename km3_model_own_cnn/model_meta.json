@@ -1,0 +1,162 @@
+{
+  "model": "own_cnn",
+  "model_display_name": "Własna CNN (LeafNet)",
+  "pretrained_imagenet": false,
+  "n_params": 1619311,
+  "trained_on": "PlantVillage (Kaggle emmarex/plantdisease), podział fair, seed 42",
+  "metrics_test": {
+    "macro_f1": 0.9887697265464438,
+    "accuracy": 0.9870633893919794,
+    "balanced_accuracy": 0.9896436792474296
+  },
+  "input": {
+    "name": "image",
+    "shape": [
+      null,
+      3,
+      224,
+      224
+    ],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color": "RGB",
+    "resize": "224x224 bez zachowania proporcji (bilinear)",
+    "scale": "piksel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "outputs": {
+    "probs": {
+      "shape": [
+        null,
+        15
+      ],
+      "desc": "prawdopodobieństwa klas (softmax)"
+    },
+    "cams": {
+      "shape": [
+        null,
+        15,
+        7,
+        7
+      ],
+      "desc": "mapa uwagi (CAM = Grad-CAM dla tej architektury) dla każdej klasy; przed użyciem podziel przez maksimum mapy i przeskaluj do rozmiaru zdjęcia"
+    }
+  },
+  "classes": [
+    {
+      "index": 0,
+      "id": "Pepper__bell___Bacterial_spot",
+      "name_pl": "Papryka — bakteryjna plamistość liści",
+      "healthy": false,
+      "test_f1": 0.9934
+    },
+    {
+      "index": 1,
+      "id": "Pepper__bell___healthy",
+      "name_pl": "Papryka — liść zdrowy",
+      "healthy": true,
+      "test_f1": 0.9955
+    },
+    {
+      "index": 2,
+      "id": "Potato___Early_blight",
+      "name_pl": "Ziemniak — alternarioza (sucha plamistość)",
+      "healthy": false,
+      "test_f1": 0.9967
+    },
+    {
+      "index": 3,
+      "id": "Potato___Late_blight",
+      "name_pl": "Ziemniak — zaraza ziemniaka",
+      "healthy": false,
+      "test_f1": 0.9933
+    },
+    {
+      "index": 4,
+      "id": "Potato___healthy",
+      "name_pl": "Ziemniak — liść zdrowy",
+      "healthy": true,
+      "test_f1": 1.0
+    },
+    {
+      "index": 5,
+      "id": "Tomato_Bacterial_spot",
+      "name_pl": "Pomidor — bakteryjna plamistość liści",
+      "healthy": false,
+      "test_f1": 0.9811
+    },
+    {
+      "index": 6,
+      "id": "Tomato_Early_blight",
+      "name_pl": "Pomidor — alternarioza (sucha plamistość)",
+      "healthy": false,
+      "test_f1": 0.9642
+    },
+    {
+      "index": 7,
+      "id": "Tomato_Late_blight",
+      "name_pl": "Pomidor — zaraza ziemniaka",
+      "healthy": false,
+      "test_f1": 0.9716
+    },
+    {
+      "index": 8,
+      "id": "Tomato_Leaf_Mold",
+      "name_pl": "Pomidor — brunatna plamistość liści",
+      "healthy": false,
+      "test_f1": 0.9965
+    },
+    {
+      "index": 9,
+      "id": "Tomato_Septoria_leaf_spot",
+      "name_pl": "Pomidor — septorioza",
+      "healthy": false,
+      "test_f1": 0.9849
+    },
+    {
+      "index": 10,
+      "id": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "name_pl": "Pomidor — przędziorek chmielowiec",
+      "healthy": false,
+      "test_f1": 0.9881
+    },
+    {
+      "index": 11,
+      "id": "Tomato__Target_Spot",
+      "name_pl": "Pomidor — plamistość (target spot)",
+      "healthy": false,
+      "test_f1": 0.9787
+    },
+    {
+      "index": 12,
+      "id": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "name_pl": "Pomidor — wirus żółtej kędzierzawości liści (TYLCV)",
+      "healthy": false,
+      "test_f1": 0.9916
+    },
+    {
+      "index": 13,
+      "id": "Tomato__Tomato_mosaic_virus",
+      "name_pl": "Pomidor — wirus mozaiki pomidora (ToMV)",
+      "healthy": false,
+      "test_f1": 1.0
+    },
+    {
+      "index": 14,
+      "id": "Tomato_healthy",
+      "name_pl": "Pomidor — liść zdrowy",
+      "healthy": true,
+      "test_f1": 0.9958
+    }
+  ],
+  "low_confidence_threshold": 0.6
+}
